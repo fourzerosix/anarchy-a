@@ -52,7 +52,7 @@ anarchy-a
 
 **Via Docker** *(containerized dissent)*:
 ```bash
-docker run --rm -it fourzerosix/anarchy-a
+apptainer run docker://fourzerosix/anarchy-a
 ```
 
 ---
