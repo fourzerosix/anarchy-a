@@ -1,0 +1,269 @@
+.TH ANARCHY-A 6 "December 2026" "anarchy-a 2.0.0" "Games"
+.SH NAME
+anarchy-a \- draw the Circle-A in your terminal
+.SH SYNOPSIS
+.B anarchy-a
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.B anarchy-a
+draws the Circle-A stroke by stroke: over the top, back underneath, up the left
+leg, down the right one, and across. Then it plays an effect until a key is
+pressed.
+.PP
+When standard output is not a terminal, a finished symbol is printed as plain ASCII.
+.SH OPTIONS
+.SS What to watch
+.TP
+\fB\-x\fR, \fB\-\-fx\fR \fINAME\fR[,\fINAME\fR...]
+Play these effects, in order, after it is drawn. See \fBEFFECTS\fR. The start of a name is enough; \fBrandom\fR picks one.
+.TP
+\fB\-r\fR, \fB\-\-rainbow\fR
+Rainbow finale. Same as \fB\-\-fx rainbow\fR.
+.TP
+\fB\-p\fR, \fB\-\-punk\fR
+The A breaks out of the circle, and then the paint runs until the screen is full. Same as \fB\-\-breakout \-\-fx bleed\fR.
+.TP
+\fB\-b\fR, \fB\-\-bakunin\fR
+Builds it, blows it up, and builds something better out of the pieces.
+.TP
+\fB\-k\fR, \fB\-\-kropotkin\fR
+Mutual aid: two symbols slide in and meet, and then everybody else shows up.
+.TP
+\fB\-n\fR, \fB\-\-nogods\fR
+No gods, no masters. Burns the screen down to ash.
+.TP
+\fB\-\-malatesta\fR
+Draws it three times in quick succession, then three more.
+.TP
+\fB\-\-haymarket\fR
+Candles, for May 4, 1886.
+.TP
+\fB\-P\fR, \fB\-\-play\fR
+Playground: effects, themes and styles can be changed while it runs. See \fBKEYS\fR.
+.TP
+\fB\-\-show\fR
+Every effect, shuffled, until a key is pressed. \fB\-\-screensaver\fR is the same.
+.TP
+\fB\-\-learn\fR
+Learn to draw it, one stroke at a time.
+.SS How it looks
+.TP
+\fB\-c\fR, \fB\-\-crass\fR
+Crass mode: all red, and drawn faster.
+.TP
+\fB\-t\fR, \fB\-\-theme\fR \fINAME\fR
+Color theme. See \fBTHEMES\fR.
+.TP
+\fB\-\-style\fR \fINAME\fR
+\fBneon\fR (braille lines with a glow), \fBspray\fR (a fat cap, with overspray) or \fBclassic\fR (ASCII). Chosen to suit the terminal by default.
+.TP
+\fB\-\-breakout\fR
+The A breaks out of the circle, without the paint damage of \fB\-p\fR.
+.TP
+\fB\-s\fR, \fB\-\-scale\fR \fIN\fR
+Rows per unit, 0.25 to 8. The circle is 16 units tall. Reduced if it does not fit. By default it fills the terminal; with \fB\-f\fR the default is 1.
+.TP
+\fB\-\-tag\fR \fITEXT\fR
+Your own words under it (ASCII, up to 63 characters).
+.TP
+\fB\-\-solid\fR
+Paint a black background instead of leaving the terminal's own.
+.TP
+\fB\-\-no\-sparks\fR
+No spark particles.
+.TP
+\fB\-\-plain\fR
+ASCII only, no color.
+.TP
+\fB\-\-ascii\fR
+No Unicode. Color is still used.
+.TP
+\fB\-\-color\fR \fIMODE\fR
+\fBauto\fR, \fBnever\fR, \fB16\fR, \fB256\fR or \fBtruecolor\fR.
+.SS Timing
+.TP
+\fB\-f\fR, \fB\-\-fast\fR
+Skip the drawing. Alone, print the finished symbol at the cursor and exit without clearing anything. With an effect, go straight to the effect.
+.TP
+\fB\-d\fR, \fB\-\-delay\fR \fIUSECS\fR
+Pen speed in microseconds per step. Lower is faster. Default: 30000.
+.TP
+\fB\-\-proudhon\fR
+Very slow. Contemplative.
+.TP
+\fB\-\-speed\fR \fIX\fR
+Speed of everything, 0.2 to 4. Default: 1.
+.TP
+\fB\-\-fps\fR \fIN\fR
+Frames per second, 5 to 120. Default: 30.
+.TP
+\fB\-\-duration\fR \fISECS\fR
+Exit after this many seconds.
+.TP
+\fB\-\-seed\fR \fIN\fR
+Repeat the same random choices every time.
+.SS Other
+.TP
+\fB\-l\fR, \fB\-\-list\fR
+List effects, themes and styles.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version.
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a summary of the options.
+.SH EFFECTS
+.TP 14
+.B flow
+light runs around the circle and through the A
+.TP 14
+.B rainbow
+ripples in every color (this is \-r)
+.TP 14
+.B wall
+you spray it, the city buffs it, it comes back
+.TP 14
+.B bleed
+too much paint, until the screen is full (\-p)
+.TP 14
+.B bakunin
+blows up, then puts itself back together (\-b)
+.TP 14
+.B kropotkin
+two symbols meet, everyone else shows up (\-k)
+.TP 14
+.B nogods
+burns the screen down to ash (\-n)
+.TP 14
+.B malatesta
+draws it three times, then three more
+.TP 14
+.B haymarket
+candles, for May 4, 1886
+.TP 14
+.B swarm
+nobody is in charge, it works out anyway
+.TP 14
+.B flag
+a rag and a broom handle
+.TP 14
+.B vinyl
+side A, there is no side B
+.TP 14
+.B zine
+a copy of a copy of a copy
+.TP 14
+.B pit
+the circle was always a circle pit
+.TP 14
+.B feedback
+three chords, and the legs are the strings
+.TP 14
+.B button
+one inch, goes on the jacket
+.TP 14
+.B recursion
+an A in an O in an A in an O
+.TP 14
+.B broadcast
+we interrupt this program
+.TP 14
+.B wildcat
+a wildcat strike
+.PP
+.BR bleed ", " bakunin " and " nogods
+end by themselves. The others run until a key is pressed.
+.SH THEMES
+classic, crass, blackflag, syndicate, feral, roses, dayglo, neon, acid, bruise, rust, winter, ember, xerox
+.SH KEYS
+Any key exits, except
+.BR p ,
+which opens the playground. In the playground:
+.TP 14
+.BR space ", " right
+Next effect
+.TP
+.B left
+Previous effect
+.TP
+.BR t ", " T
+Next, previous theme
+.TP
+.B s
+Line style
+.TP
+.B x
+Break out of the circle, or get back in
+.TP
+.B r
+Surprise me
+.TP
+.B d
+Draw it again
+.TP
+.B b
+Blow it up
+.TP
+.B f
+Freeze
+.TP
+.BR + ", " \-
+Faster, slower
+.TP
+.B ?
+Show the keys
+.TP
+.BR q ", " Esc
+Quit
+.PP
+Click and drag to make sparks.
+.SH EXAMPLES
+.TP
+.B anarchy\-a
+The full experience.
+.TP
+.B anarchy\-a \-f \-s 0.5
+A small one, printed and done. Made for shell startup files.
+.TP
+.B anarchy\-a \-c \-b
+Red, then rubble, then red.
+.TP
+.B anarchy\-a \-x wall \-\-tag """MOM"""
+Tag it, get buffed, tag it again.
+.SH ENVIRONMENT
+.TP
+.BR TERM ", " COLORTERM
+Used to decide how many colors to use.
+.TP
+.B NO_COLOR
+If set and not empty, no color is used.
+.TP
+.BR LC_ALL ", " LC_CTYPE ", " LANG
+Braille and block characters are used when the locale is UTF-8.
+.SH EXIT STATUS
+.TP
+.B 0
+Normal exit.
+.TP
+.B 1
+Invalid option or value.
+.TP
+.B 128+n
+Terminated by signal n (Ctrl-C counts as a normal exit).
+.SH HISTORY
+The Circle-A was proposed in April 1964 in the bulletin of a Paris group of the
+Jeunesses Libertaires. Tomas Ibanez had the idea and Rene Darras drew it. Punk
+put it on every wall and jacket from 1977 on.
+.PP
+On a few dates in history the tagline is different. No spoilers.
+.SH SEE ALSO
+.BR cool\-s (6),
+.BR sl (6),
+.BR fortune (6),
+.BR kill (1)
+.PP
+https://fourzerosix.github.io/anarchy\-a/
+.SH BUGS
+Please report bugs at https://github.com/fourzerosix/anarchy\-a/issues
+.SH AUTHOR
+Jeremy Bell. Drawn without permission.

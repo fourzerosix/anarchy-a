@@ -1,0 +1,2 @@
+include src/anarchy-a.c man/anarchy-a.6 VERSION Makefile CHANGELOG.md
+recursive-include tests *.py *.c

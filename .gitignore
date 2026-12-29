@@ -1,0 +1,11 @@
+/anarchy-a
+/public/
+*.tar.gz
+*.whl
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+contact-sheet.png

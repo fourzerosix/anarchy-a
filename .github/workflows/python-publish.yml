@@ -1,50 +1,124 @@
 name: Upload Python Package
 
+# Runs when you publish a GitHub Release (for example v2.0.0).
+# PyPI trusts exactly this file name plus the environment "pypi", so keep both:
+#   PyPI project name: anarchy-a   Owner: fourzerosix   Repository: anarchy-a
+#   Workflow name: python-publish.yml   Environment name: pypi
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  release-build:
+  linux:
+    name: sdist and Linux wheels
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
+          python-version: "3.12"
 
-      - name: Build release distributions
+      - name: Check that the release tag matches the version in the code
         run: |
-          python -m pip install build
-          python -m build
+          python scripts/bump_version.py --check
+          if [ "$GITHUB_EVENT_NAME" = "release" ] && [ "v$(cat VERSION)" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match VERSION $(cat VERSION). Run make bump, then re-create the release."
+            exit 1
+          fi
 
-      - name: Upload distributions
-        uses: actions/upload-artifact@v4
+      - run: pip install build twine ziglang==0.17.1
+      - run: bash scripts/build_linux_wheels.sh dist
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v7
         with:
-          name: release-dists
+          name: dist-linux
           path: dist/
+
+  macos:
+    name: macOS wheel (Intel and Apple silicon)
+    # Intel builds both halves. The arm64 pool (macos-latest) is often out of runners, which would
+    # leave a release half published: https://github.com/actions/runner-images/issues/15291
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build --wheel --outdir dist
+        env:
+          ANARCHY_A_CC: "clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0"
+          ANARCHY_A_PLAT: macosx_11_0_universal2
+      - name: Check that both CPU types are inside, and that the arm64 half is signed (it will not start otherwise)
+        run: |
+          unzip -q dist/*.whl -d unpacked
+          lipo unpacked/anarchy_a/anarchy-a -verify_arch arm64 x86_64
+          codesign --verify --verbose --architecture arm64 unpacked/anarchy_a/anarchy-a
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-macos
+          path: dist/
+
+  test:
+    name: Test the wheel (${{ matrix.os }})
+    needs: [linux, macos]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-26-intel]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist/
+      - name: Install the wheel, not the source, and run the full test suite on it
+        run: |
+          pip install pytest pyte
+          pip install --only-binary anarchy-a --no-index --find-links dist anarchy-a
+          ANARCHY_A_BIN="$(command -v anarchy-a)" python -m pytest -q
 
   pypi-publish:
+    name: Publish to PyPI
+    needs: test
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
-    needs:
-      - release-build
-    permissions:
-      id-token: write # Vital for Trusted Publishing OIDC exchange
-
     environment:
       name: pypi
-
+      url: https://pypi.org/project/anarchy-a/
+    permissions:
+      id-token: write     # mandatory for trusted publishing
     steps:
-      - name: Retrieve release distributions
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          name: release-dists
+          pattern: dist-*
+          merge-multiple: true
           path: dist/
-
       - name: Publish release distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+
+  attach-to-release:
+    name: Attach the files to the GitHub Release
+    needs: test
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist/
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/* --clobber --repo "$GITHUB_REPOSITORY"

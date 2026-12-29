@@ -1,15 +1,17 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "anarchy-a"
-version = "1.0.7"
-description = "Draw the Circle-A anarchy symbol in your terminal"
+dynamic = ["version"]
+description = "Draw the Circle-A in your terminal: 19 effects, 14 themes, one cat, no permit"
 readme = "README.md"
 license = "GPL-3.0-or-later"
-requires-python = ">=3.8"
-keywords = ["terminal", "anarchy", "circle-a", "ascii", "animation", "cli", "punk"]
+license-files = ["LICENSE"]
+authors = [{ name = "Jeremy Bell" }]
+requires-python = ">=3.9"
+keywords = ["terminal", "toy", "anarchy", "circle-a", "punk", "graffiti", "ascii", "braille", "animation", "screensaver", "cli"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -23,16 +25,25 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/fourzerosix/anarchy-a"
+Homepage = "https://fourzerosix.github.io/anarchy-a/"
+Source = "https://github.com/fourzerosix/anarchy-a"
 "Bug Tracker" = "https://github.com/fourzerosix/anarchy-a/issues"
-Wikipedia = "https://en.wikipedia.org/wiki/Anarchist_symbolism"
+Changelog = "https://github.com/fourzerosix/anarchy-a/blob/main/CHANGELOG.md"
+Docker = "https://hub.docker.com/r/fourzerosix/anarchy-a"
+Wikipedia = "https://en.wikipedia.org/wiki/Circle-A"
+
+[project.optional-dependencies]
+dev = ["pytest", "pyte", "build", "twine"]
 
 [project.scripts]
 anarchy-a = "anarchy_a:main"
 
 [tool.setuptools]
 packages = ["anarchy_a"]
-include-package-data = true
+include-package-data = false
 
-[tool.setuptools.package-data]
-anarchy_a = ["*.c"]
+[tool.setuptools.dynamic]
+version = { attr = "anarchy_a.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

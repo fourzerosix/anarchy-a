@@ -1,0 +1,158 @@
+/* A brick wall with posters on it. Day shift and night shift. */
+@font-face { font-family: Stencil; src: url(fonts/stencil-800.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Typed; src: url(fonts/courier-prime-400.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Typed; font-weight: 700; src: url(fonts/courier-prime-700.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Marker; src: url(fonts/marker-400.woff2) format("woff2"); font-display: swap }
+:root {
+  color-scheme: light dark;
+  --shade: light-dark(rgb(18 8 6 / .12), rgb(7 8 24 / .62));
+  --toner: #161514;
+  --xerox: light-dark(#f1f3f1, #cfd3d8);
+  --yellow: light-dark(#ffe338, #e2c52c);
+  --pink: light-dark(#ff8fbe, #e07ba6);
+  --red: #b80d18;
+  --white: #f6f5f1;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { scroll-padding-top: 12px }
+body { margin: 0; color: var(--toner); font: 18px/1.5 Typed, "Courier New", monospace; overflow-x: clip;
+  background: linear-gradient(var(--shade), var(--shade)), #6d3b2f url(bricks.webp) 50% 0 / 768px auto }
+.defs { position: absolute }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px) }
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1, h2 { font: 800 1em/.9 Stencil, Impact, sans-serif }
+a { color: inherit }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--toner) }
+button { font: inherit; color: inherit; cursor: pointer }
+code { font: 700 .95em/1.45 Typed, "Courier New", monospace; overflow-wrap: anywhere }
+
+/* things on the wall */
+.paper { background: var(--xerox); padding: clamp(18px, 3vw, 34px); position: relative; box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 0 0 1px rgb(0 0 0 / .06) inset }
+.paper p { max-width: 62ch }
+.sprayed { color: var(--white); text-shadow: 0 0 .10em rgb(246 245 241 / .55), 0 0 .3em rgb(246 245 241 / .22); filter: url(#rough) }
+.tape, .tape-note { font: 400 17px/1 Marker, "Comic Sans MS", cursive; color: #17150f; background: #e9e6da; border: 0; padding: 12px 15px 11px; min-height: 44px;
+  clip-path: polygon(0 4%, 2% 30%, .5% 55%, 2.5% 78%, .5% 100%, 98% 97%, 100% 72%, 98% 48%, 99.6% 22%, 98% 0) }
+.tape:hover { background: #fffdf2 } .tape[aria-pressed=true] { background: #ffe338 }
+.tape.red { background: #d4121e; color: #fff } .tape.red:hover { background: #ee2230 }
+.tape:focus-visible { clip-path: none }
+
+nav.top { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1180px; margin-inline: auto; padding: 18px clamp(16px, 4vw, 40px) 0 }
+nav.top a { background: var(--xerox); font-weight: 700; text-decoration: none; padding: 9px 13px 7px }
+nav.top a:hover { background: var(--yellow) }
+
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding-block: 26px 22px }
+h1 { font-size: clamp(74px, 12.3vw, 152px); display: flex; align-items: center; letter-spacing: -.01em }
+.mark { width: .92em; margin: -.16em 0 -.12em -.02em; overflow: visible }
+.mark path { fill: none; stroke: #e01522; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: tag .7s .35s ease-in-out both }
+.mark path:nth-child(2) { animation-delay: 1.05s } .mark path:nth-child(3) { animation-delay: 1.8s; animation-duration: .3s }
+.mark .drip { stroke-width: .7; animation: tag 2.6s 2s ease-out both }
+@keyframes tag { from { stroke-dashoffset: 1; stroke-opacity: 0 } 2% { stroke-opacity: 1 } to { stroke-dashoffset: 0 } }
+.hero-note { flex: 1 1 260px; max-width: 350px; padding: 18px 20px; transform: rotate(1.2deg) }
+
+/* the flight case */
+.case { background: #1d1c1f; padding: clamp(12px, 2vw, 22px); border: 7px solid #a9acb1; border-radius: 12px; position: relative;
+  border-color: #c9ccd0 #9a9da3 #7e8187 #b4b7bc; box-shadow: 0 2px 0 #55575c, 0 10px 18px rgb(0 0 0 / .5) }
+.case::before, .case::after { content: ""; position: absolute; inset: auto -11px -11px auto; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #eceef0, #85888e 62%, #55575c); z-index: 1 }
+.case::before { inset: auto auto -11px -11px }
+.screen { background: #0b0b10; padding: 8px; position: relative; box-shadow: 0 0 0 3px #000 }
+#term { display: block; width: 100%; touch-action: pan-y; cursor: crosshair }
+#term:focus-visible { outline-offset: 5px; box-shadow: none }
+.off #term { visibility: hidden }
+#term-note { position: absolute; inset: 0; display: grid; place-content: center; color: #fff; padding: 24px; text-align: center }
+.panel { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 16px }
+#b-power { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #55575c; background: radial-gradient(circle, #5b1014 38%, #2b2a2e 42%) }
+#b-power[aria-pressed=true] { background: radial-gradient(circle, #ff3b41 0 30%, #a50f17 38%, #2b2a2e 42%) }
+
+.setlist { width: min(100%, 940px); margin: 34px auto 0; transform: rotate(-.5deg); padding-top: 26px }
+.setlist::before, .setlist::after { content: ""; position: absolute; top: -12px; left: 26px; width: 96px; height: 28px; background: #26252a; transform: rotate(-4deg) }
+.setlist::after { left: auto; right: 26px; transform: rotate(3deg) }
+.setlist h2 { font: 400 34px/1.2 Marker, cursive; margin-bottom: 8px }
+#fx { columns: 4 170px; column-gap: 10px }
+#fx button { display: block; width: 100%; text-align: left; font: 400 21px/1 Marker, cursive; border: 0; background: none; padding: 11px 8px; min-height: 42px; break-inside: avoid }
+#fx button:hover { background: rgb(0 0 0 / .09) } #fx button[aria-pressed=true] { background: var(--toner); color: var(--yellow) }
+#themes { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 }
+#themes button { border: 2px solid transparent; background: none; padding: 6px; min-height: 44px; font-size: 14px; line-height: 1 }
+#themes button[aria-pressed=true] { border-color: var(--toner); font-weight: 700 } #themes button:hover { background: rgb(0 0 0 / .09) }
+#themes i { display: block; height: 15px; min-width: 62px; margin-bottom: 6px }
+#fx-desc { margin-top: 10px }
+.cmd { display: flex; align-items: center; gap: 8px; background: var(--toner); color: #f4f4f0; padding: 4px 4px 4px 14px }
+.cmd code { flex: 1 } .cmd code::before { content: "$ "; opacity: .6 }
+.cmd button { border: 0; background: none; font-weight: 700; padding: 10px 12px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px }
+.cmd button:hover { background: #3a3835 }
+
+/* the wall */
+#wall { margin-top: 84px }
+.wall-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding-bottom: 8px }
+.wall-head h2 { font-size: clamp(64px, 10vw, 124px) }
+.wall-head p { flex: 1 1 300px; max-width: 520px; padding: 16px 20px; transform: rotate(-.8deg) }
+.bricks { position: relative; height: clamp(380px, calc(100vh - 330px), 760px); overflow: hidden; user-select: none; -webkit-user-select: none; isolation: isolate }
+.bricks > canvas, .bricks > svg, #night { position: absolute; inset: 0; width: 100%; height: 100% }
+#paint { cursor: crosshair; touch-action: none }
+#chalk { transition: opacity .8s } #chalk.done { opacity: 0 }
+#chalk path { fill: none; stroke: #fff; stroke-opacity: .72; stroke-dasharray: 3 7; stroke-width: 3.5; stroke-linecap: round }
+#chalk text { font: 400 25px Marker, cursive; fill: #fff; fill-opacity: .85; text-anchor: middle }
+#chalk .got { stroke-opacity: .12 }
+#card { position: absolute; filter: drop-shadow(0 5px 5px rgb(0 0 0 / .55)); pointer-events: none; transition: transform .45s, opacity .45s }
+#card.away { transform: translateY(40px) rotate(7deg); opacity: 0 }
+#card svg, #card canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+#card-move { position: absolute; left: 50%; top: 6px; translate: -50%; pointer-events: auto; cursor: grab; touch-action: none; background: #ffe338 }
+#roller { position: absolute; left: 0; top: 0; pointer-events: none; width: 100px; height: 30px; background: linear-gradient(#fffdf5, #cfcabd 60%, #8f8b80); border-radius: 5px }
+#roller::before { content: ""; position: absolute; left: 100%; top: 12px; width: 16px; height: 46px; border: solid #c8cacd; border-width: 5px 5px 0 0 }
+#roller::after { content: ""; position: absolute; left: calc(100% + 5px); top: 56px; width: 17px; height: 380px; background: linear-gradient(90deg, #d79b56, #a56f33); border-radius: 6px }
+#night { pointer-events: none; background: radial-gradient(ellipse 210px 170px at var(--x, -400px) var(--y, 50%), rgb(255 236 170 / .34) 0 45%, rgb(6 8 26 / .70) 100%) }
+.tape-note { position: absolute; left: clamp(10px, 3vw, 40px); top: 10px; max-width: min(620px, calc(100% - 20px)); line-height: 1.35; min-height: 0; pointer-events: none }
+.bricks:has(#card:not([hidden])) .tape-note { top: auto; bottom: 58px }
+.curb { display: flow-root; position: relative; z-index: 1; background: linear-gradient(#b9b7b1 0 9px, #5c5a56 9px 13px, #8f8d88 13px); padding: 0 0 26px }
+#cans { display: flex; gap: clamp(2px, 1vw, 12px); margin-top: -46px; position: relative; padding-left: 2px }
+#cans button { border: 0; background: none; padding: 0; width: clamp(36px, 10.5vw, 62px); transition: transform .16s }
+#cans svg { display: block; width: 100%; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .45)) }
+#cans button:hover { transform: translateY(-6px) } #cans button[aria-pressed=true] { transform: translateY(-22px) rotate(-3deg) }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px } #caps { display: contents }
+.tools button { background: #efeeea; border: 2px solid var(--toner); font-weight: 700; font-size: 15px; padding: 8px 10px 6px; min-height: 44px }
+.tools button:hover { background: #fff } .tools button[aria-pressed=true] { background: var(--toner); color: #fff } .tools button:disabled { opacity: .5; cursor: default }
+#caps i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 9px; vertical-align: middle } #caps button:nth-child(2) i { width: 12px; height: 12px } #caps button:nth-child(3) i { width: 19px; height: 19px }
+
+/* flyers */
+.yellow { background: var(--yellow) } .pink { background: var(--pink) }
+.lore { display: grid; grid-template-columns: 6fr 5fr; gap: 0; align-items: start; padding-top: 84px }
+.lore h2 { font-size: clamp(48px, 6.6vw, 82px); margin-bottom: 22px } .lore p + p { margin-top: 1em }
+.lore .yellow { transform: rotate(-1deg) } .kill { margin: 52px 0 0 -18px; transform: rotate(1.1deg) }
+h3 { font: 700 21px/1.3 Typed, monospace } .kill dt { margin-top: 16px; font-weight: 700 } .kill dt code { background: var(--toner); color: #fff; padding: 2px 7px 0 }
+#install { padding-top: 84px }
+.flyer { max-width: 940px; margin-inline: auto; padding-bottom: 0 }
+.flyer h2 { font-size: clamp(72px, 13vw, 156px) } .flyer > p { margin: 16px 0 }
+.ways { display: grid; gap: 14px } .ways h3 { margin-bottom: 4px }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px } .badges img { display: block; height: 20px } .badges:not(:has(a)) { display: none }
+.tabs { display: flex; margin: 30px calc(-1 * clamp(18px, 3vw, 34px)) 0; border-top: 2px dashed rgb(0 0 0 / .55) }
+.tabs button { flex: 1; border: 0; border-left: 2px dashed rgb(0 0 0 / .55); background: none; padding: 14px 0; writing-mode: vertical-rl; display: grid; place-content: center; font-weight: 700; font-size: 16px; white-space: nowrap; height: 212px }
+.tabs button:first-child { border-left: 0 } .tabs button:hover { background: rgb(255 255 255 / .35) }
+.tabs button.torn { animation: tear .8s ease-in forwards; pointer-events: none }
+.flyer { background: linear-gradient(var(--pink), var(--pink)) no-repeat 0 0 / 100% calc(100% - 212px); box-shadow: none } .tabs button { background: var(--pink) } .tabs button:hover { background: #ffc0dc }
+@keyframes tear { 25% { transform: translateY(8px) rotate(2deg) } to { transform: translate(-30px, 300px) rotate(24deg); opacity: 0 } }
+footer { padding-block: 60px 34px } footer .paper { padding: 14px 20px; width: fit-content }
+
+/* docs.html and changelog.html, made by pandoc */
+.doc-page > nav#TOC, .doc-page > :not(nav.top) { max-width: 980px; margin-inline: auto; background: var(--xerox); padding-inline: clamp(18px, 5vw, 64px) }
+.doc-page header#title-block-header { display: none } .doc-page > script, .doc-page > .defs { display: none }
+.doc-page nav.top { max-width: 980px; padding: 18px 0 }
+.doc-page > * { margin-block: 0; padding-block: 9px } .doc-page h1 { font-size: 92px; padding-block: 34px 10px }
+.doc-page h2 { font-size: 46px; padding-block: 48px 8px } .doc-page h3 { padding-block: 26px 4px }
+.doc-page ul, .doc-page ol { padding-left: calc(clamp(18px, 5vw, 64px) + 1.3em) } .doc-page li ul { padding-left: 1.3em }
+.doc-page img { max-width: 100%; height: auto; vertical-align: middle }
+.doc-page pre { overflow-x: auto; line-height: 1.35 } .doc-page pre code { display: block; width: fit-content; min-width: 100%; background: var(--toner); color: #f4f4f0; padding: 14px 18px; font-weight: 400; overflow-wrap: normal }
+.doc-page pre a, .doc-page pre span { color: inherit !important } .doc-page :not(pre) > code { background: rgb(0 0 0 / .1); padding: 1px 4px 0 }
+.doc-page div.sourceCode { overflow: visible; margin-block: 0 } .doc-page div.sourceCode pre { margin: 0 }
+.doc-page table { border-collapse: collapse; display: block; overflow-x: auto } .doc-page table img { display: block; margin-bottom: 6px }
+.doc-page th, .doc-page td { text-align: left; padding: 6px 18px 6px 0; vertical-align: top } .doc-page thead th:not(:empty) { border-bottom: 2px solid }
+.doc-page hr { border: 0; height: 24px } .doc-page blockquote p { font-weight: 700; font-size: 21px }
+.doc-page > :last-child { padding-bottom: 60px; margin-bottom: 60px }
+
+@media (max-width: 860px) {
+  .lore { grid-template-columns: minmax(0, 1fr) } .kill { margin: 14px 0 0 } .yellow, .kill, .hero-note, .wall-head p { transform: none !important }
+  .bricks { height: 62vh; min-height: 380px } .tabs button:nth-child(n+7) { display: none }
+  .case { border-width: 5px } .case::before, .case::after { display: none } .tape { padding-inline: 11px; font-size: 16px }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } .tabs button.torn { visibility: hidden } }

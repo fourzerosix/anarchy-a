@@ -1,8 +1,17 @@
-name: Deploy README to Pages
+name: Deploy site to Pages
 
+# Rebuilds https://fourzerosix.github.io/anarchy-a/ when the site, the docs or the program change,
+# and on every release. The demo on the page is src/anarchy-a.c compiled to WebAssembly.
+# One-time setup:
+#   1. repo Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#   2. repo Settings -> Environments -> github-pages -> Deployment branches and tags:
+#      add a TAG rule "v*" (release runs come from a tag, and the default rule only allows main)
 on:
+  release:
+    types: [published]
   push:
-    branches: ["main"]
+    branches: [main]
+    paths: ["site/**", "src/**", "README.md", "CHANGELOG.md", "assets/**", ".github/workflows/static.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,34 +28,26 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Install Pandoc
-        run: sudo apt-get update && sudo apt-get install -y pandoc
-
-      - name: Convert README to HTML
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pandoc and a WebAssembly compiler
         run: |
-          mkdir -p public
-
-          pandoc README.md \
-            -s \
-            --metadata title="anarchy-a" \
-            -c "https://cdn.jsdelivr.net/npm/water.css@2/out/water.css" \
-            -o public/index.html
-
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          pip install -r site/requirements.txt
+      - name: Build the site
+        run: bash site/build.sh public
       - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/configure-pages@v6
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
-
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
