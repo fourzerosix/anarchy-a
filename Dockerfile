@@ -6,13 +6,13 @@
 #   docker run --rm -it anarchy-a -c -b                # flags go straight on the end
 #   docker run --rm anarchy-a -f --plain               # no TTY needed
 
-FROM alpine:3.22 AS build
+FROM alpine:3.25 AS build
 RUN apk add --no-cache gcc musl-dev make
 WORKDIR /src
 COPY . .
 RUN make LDFLAGS="-static -s" && ./anarchy-a --version
 
-FROM alpine:3.22
+FROM alpine:3.25
 LABEL org.opencontainers.image.title="anarchy-a" \
       org.opencontainers.image.description="Draw the Circle-A in your terminal" \
       org.opencontainers.image.source="https://github.com/fourzerosix/anarchy-a" \
